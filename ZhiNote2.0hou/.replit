@@ -1,0 +1,15 @@
+run = "python start_backend.py"
+language = "python3"
+entrypoint = "start_backend.py"
+onBoot = """
+if [ ! -d "app/static" ]; then
+  mkdir -p app/static
+fi
+"""
+
+[env]
+PYTHONUNBUFFERED = "1"
+PORT = "8000"
+
+[nix]
+channel = "stable-23_11"
